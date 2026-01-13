@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Корзина — TESTORO.gold</title>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent py-5">
+    <div class="container flex items-center justify-between">
+      <a href="index.html" class="relative z-10">
+        <h1 class="font-serif text-2xl md:text-3xl font-semibold tracking-tight text-foreground">TESTORO.gold</h1>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="catalog.html" class="text-sm font-medium tracking-wide link-underline transition-colors duration-300 text-foreground hover:text-primary">Каталог</a>
+        <a href="catalog.html?filter=new" class="text-sm font-medium tracking-wide link-underline transition-colors duration-300 text-foreground hover:text-primary">Новинки</a>
+        <a href="collections.html" class="text-sm font-medium tracking-wide link-underline transition-colors duration-300 text-foreground hover:text-primary">Коллекции</a>
+        <a href="delivery.html" class="text-sm font-medium tracking-wide link-underline transition-colors duration-300 text-foreground hover:text-primary">Доставка</a>
+        <a href="contacts.html" class="text-sm font-medium tracking-wide link-underline transition-colors duration-300 text-foreground hover:text-primary">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="catalog.html" class="p-2 hover:bg-secondary rounded-full transition-colors duration-300" aria-label="Поиск">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </a>
+        <a href="favorites.html" class="relative p-2 hover:bg-secondary rounded-full transition-colors duration-300" aria-label="Избранное">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.6-9.2-8.6C1.2 9 3.3 6 6.7 6c1.8 0 3.4.9 4.3 2.3C11.9 6.9 13.5 6 15.3 6c3.4 0 5.5 3 3.9 6.4C19 16.4 12 21 12 21z"></path>
+          </svg>
+          <span id="favCount" class="absolute -top-1 -right-1 w-5 h-5 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center font-medium hidden">0</span>
+        </a>
+        <a href="cart.html" class="relative p-2 hover:bg-secondary rounded-full transition-colors duration-300" aria-label="Корзина">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h14v14H6z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center font-medium hidden">0</span>
+        </a>
+        <button id="mobileMenuToggle" class="p-2 hover:bg-secondary rounded-full transition-colors duration-300 lg:hidden" type="button" aria-label="Меню" aria-expanded="false">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  
+  <div id="mobileMenu" class="mobile-menu lg:hidden" aria-hidden="true">
+    <div class="mobile-menu-backdrop" data-mobile-close></div>
+    <div class="mobile-menu-panel">
+      <div class="flex items-center justify-between mb-8">
+        <span class="font-serif text-2xl font-semibold">TESTORO.gold</span>
+        <button class="p-2 rounded-full border border-border hover:border-primary hover:text-primary transition-colors" type="button" data-mobile-close aria-label="Закрыть меню">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18"></path>
+            <path d="M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-4 text-lg font-medium">
+        <a href="catalog.html" class="hover:text-primary transition-colors" data-mobile-link>Каталог</a>
+        <a href="catalog.html?filter=new" class="hover:text-primary transition-colors" data-mobile-link>Новинки</a>
+        <a href="collections.html" class="hover:text-primary transition-colors" data-mobile-link>Коллекции</a>
+        <a href="delivery.html" class="hover:text-primary transition-colors" data-mobile-link>Доставка</a>
+        <a href="contacts.html" class="hover:text-primary transition-colors" data-mobile-link>Контакты</a>
+      </nav>
+      <div class="mt-8 border-t border-border pt-6 space-y-3 text-sm text-muted-foreground">
+        <a href="tel:+77001234567" class="flex items-center gap-3 hover:text-primary transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          +7 700 123 45 67
+        </a>
+        <a href="mailto:info@TESTORO.kz" class="flex items-center gap-3 hover:text-primary transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <path d="M22 6l-10 7L2 6"></path>
+          </svg>
+          info@TESTORO.kz
+        </a>
+      </div>
+      <div class="mt-6 flex items-center gap-4">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors" aria-label="Instagram">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://wa.me/77713226575" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors" aria-label="WhatsApp">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-9 8.5 8.38 8.38 0 0 1-4.8-1.5L3 21l1.5-4.2A8.38 8.38 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3a8.38 8.38 0 0 1 8.5 8.5z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div id="cartEmpty" class="pt-32 pb-16 container text-center hidden">
+      <svg class="w-20 h-20 mx-auto text-muted-foreground mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M6 7h14v14H6z"></path>
+        <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+      </svg>
+      <h1 class="font-serif text-2xl mb-4">Корзина пуста</h1>
+      <p class="text-muted-foreground mb-8">Добавьте украшения, чтобы оформить заказ</p>
+      <a href="catalog.html" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8">Перейти в каталог</a>
+    </div>
+
+    <div id="cartContent" class="pt-24 pb-16 hidden">
+      <div class="container">
+        <h1 class="font-serif text-3xl md:text-4xl font-medium mb-8">Корзина</h1>
+        <div class="grid lg:grid-cols-3 gap-8">
+          <div id="cartItems" class="lg:col-span-2 space-y-4"></div>
+          <div class="bg-card p-6 rounded-2xl shadow-card h-fit space-y-6">
+            <h2 class="font-serif text-xl font-medium">Итого</h2>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span class="text-muted-foreground">Товары</span>
+                <span id="cartSubtotal">0 ₸</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-muted-foreground">Доставка</span>
+                <span>Рассчитывается</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t flex justify-between items-center">
+              <span class="font-medium">Всего</span>
+              <span id="cartTotal" class="font-serif text-2xl font-semibold">0 ₸</span>
+            </div>
+            <a href="checkout.html" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8 w-full">Оформить заказ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-card border-t border-border">
+    <div class="container py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div class="space-y-6">
+          <a href="index.html" class="inline-block">
+            <h2 class="font-serif text-2xl font-semibold">TESTORO.gold</h2>
+          </a>
+          <p class="text-muted-foreground text-sm leading-relaxed">
+            Ювелирный бренд премиум-класса. Золото и серебро высшего качества с доставкой по всему Казахстану.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors duration-300" aria-label="Instagram">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://wa.me/77001234567" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors duration-300" aria-label="WhatsApp">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-9 8.5 8.38 8.38 0 0 1-4.8-1.5L3 21l1.5-4.2A8.38 8.38 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3a8.38 8.38 0 0 1 8.5 8.5z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <h3 class="font-serif text-lg font-medium">Каталог</h3>
+          <nav class="flex flex-col gap-3">
+            <a href="catalog.html?category=rings" class="text-sm text-muted-foreground hover:text-primary transition-colors">Кольца</a>
+            <a href="catalog.html?category=earrings" class="text-sm text-muted-foreground hover:text-primary transition-colors">Серьги</a>
+            <a href="catalog.html?category=pendants" class="text-sm text-muted-foreground hover:text-primary transition-colors">Подвески</a>
+            <a href="catalog.html?category=chains" class="text-sm text-muted-foreground hover:text-primary transition-colors">Цепи</a>
+            <a href="catalog.html?category=bracelets" class="text-sm text-muted-foreground hover:text-primary transition-colors">Браслеты</a>
+            <a href="catalog.html?category=sets" class="text-sm text-muted-foreground hover:text-primary transition-colors">Комплекты</a>
+          </nav>
+        </div>
+
+        <div class="space-y-6">
+          <h3 class="font-serif text-lg font-medium">Информация</h3>
+          <nav class="flex flex-col gap-3">
+            <a href="about.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">О бренде</a>
+            <a href="delivery.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Доставка и оплата</a>
+            <a href="return.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Возврат и обмен</a>
+            <a href="contacts.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Контакты</a>
+          </nav>
+        </div>
+
+        <div class="space-y-6">
+          <h3 class="font-serif text-lg font-medium">Контакты</h3>
+          <div class="space-y-4">
+            <a href="tel:+77001234567" class="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              +7 700 123 45 67
+            </a>
+            <a href="mailto:info@TESTORO.kz" class="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <path d="M22 6l-10 7L2 6"></path>
+              </svg>
+              info@TESTORO.kz
+            </a>
+            <div class="flex items-start gap-3 text-sm text-muted-foreground">
+              <svg class="w-4 h-4 mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>г. Алматы, ул. Достык, 123</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-muted-foreground">© <span id="footerYear">2026</span> TESTORO.gold. Все права защищены.</p>
+        <div class="flex items-center gap-6 text-sm text-muted-foreground">
+          <a href="privacy.html" class="hover:text-primary transition-colors">Политика конфиденциальности</a>
+          <a href="terms.html" class="hover:text-primary transition-colors">Пользовательское соглашение</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTopBtn" class="fixed bottom-8 right-8 z-50 w-12 h-12 bg-primary text-primary-foreground rounded-full shadow-gold flex items-center justify-center transition-transform duration-300 hidden" aria-label="Наверх">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5"></path>
+      <path d="M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <script src="data/products.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
